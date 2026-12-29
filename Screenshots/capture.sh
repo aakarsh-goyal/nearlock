@@ -12,13 +12,18 @@ mkdir -p build-demo/AppIcon.iconset
 swift icon.swift build-demo/AppIcon.iconset && iconutil -c icns build-demo/AppIcon.iconset -o "$OUT/Contents/Resources/AppIcon.icns"
 codesign --force --sign - "$OUT"
 swiftc Screenshots/window.swift -o build-demo/window
+swiftc Screenshots/frame.swift -o build-demo/frame
+# Light appearance and the standard blue accent, only for this demo run.
+shot() { pkill -f NearlockDemo.app || true; sleep 1; open -n "$OUT" --args -AppleAccentColor 4 "$@"; sleep 7; }
 for page in "home:Home" "device:My Device" "distance:Distance & Timing" "behaviour:Behaviour" "activity:Activity" "setup:Setup & Help"; do
-  pkill -f NearlockDemo.app || true; sleep 1
-  open -n "$OUT" --args -startPage "${page#*:}"; sleep 4
+  shot -startPage "${page#*:}"
   screencapture -x -R "$(build-demo/window "$(pgrep -f NearlockDemo.app)" 40)" "docs/${page%%:*}.png"
 done
 # Menu bar panel: click the status item (needs Accessibility for your terminal).
-osascript -e "tell application \"System Events\" to tell (first process whose unix id is $(pgrep -f NearlockDemo.app)) to click menu bar item 1 of menu bar 2" >/dev/null
+shot -lightBackdrop YES -startPage Home
+P=$(pgrep -f NearlockDemo.app)
+osascript -e "tell application \"System Events\" to tell (first process whose unix id is $P) to click menu bar item 1 of menu bar 2" >/dev/null
 sleep 2
-screencapture -x -R "$(build-demo/window "$(pgrep -f NearlockDemo.app)" 16 panel)" docs/menu.png
+screencapture -x -R "$(build-demo/window "$P" 0 panel)" build-demo/panel.png
+build-demo/frame build-demo/panel.png docs/menu.png
 pkill -f NearlockDemo.app

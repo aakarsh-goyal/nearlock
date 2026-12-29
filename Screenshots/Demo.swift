@@ -38,16 +38,24 @@ enum Demo {
     private static func showBackdrop() {
         guard let screen = NSScreen.screens.first else { return }
         let window = NSWindow(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
+        // The menu panel is glass, so it is captured over a pale backdrop to keep its text crisp.
+        let light = UserDefaults.standard.bool(forKey: "lightBackdrop")
         window.contentView = NSHostingView(rootView: LinearGradient(
-            colors: [Color(red: 0.07, green: 0.11, blue: 0.27), Color(red: 0.16, green: 0.36, blue: 0.62), Color(red: 0.22, green: 0.66, blue: 0.66)],
+            colors: light ? [Color(white: 0.97), Color(white: 0.93)]
+                : [Color(red: 0.07, green: 0.11, blue: 0.27), Color(red: 0.16, green: 0.36, blue: 0.62), Color(red: 0.22, green: 0.66, blue: 0.66)],
             startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
+        window.appearance = NSAppearance(named: .aqua)
         window.isReleasedWhenClosed = false
+        NSApp.appearance = NSAppearance(named: .aqua)
         window.ignoresMouseEvents = true
         window.orderFrontRegardless()
         backdrop = window
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             NSApp.activate()
-            NSApp.windows.first { $0.styleMask.contains(.titled) }?.makeKeyAndOrderFront(nil)
+            guard let main = NSApp.windows.first(where: { $0.styleMask.contains(.titled) }) else { return }
+            let area = screen.visibleFrame, size = NSSize(width: 940, height: 840)
+            main.setFrame(NSRect(x: area.midX - size.width / 2, y: area.midY - size.height / 2, width: size.width, height: size.height), display: true)
+            if light { main.orderOut(nil) } else { main.makeKeyAndOrderFront(nil) }  // nothing shows through the menu
         }
     }
 }
