@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.nearlock</string>
+<key>CFBundleName</key><string>Nearlock</string>
+<key>CFBundleExecutable</key><string>Nearlock</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Nearlock uses Bluetooth to sense how close your device is.</string>
+<key>NSHumanReadableCopyright</key><string>Based on BLEUnlock, © 2019-2022 Takeshi Sone. MIT License.</string>
+</dict></plist>
